@@ -100,7 +100,9 @@ typedef struct
 								uint8_t	rotate_direction:1;
                 uint8_t top_mode : 1; // 小陀螺变速模式
                 uint8_t detect_flag :1;
-								uint8_t re_flag : 7; // 位8-15，保留位										
+								uint8_t small_pitch_fold_over:1;
+								uint8_t super_cap_mode:1;
+								uint8_t re_flag : 5; // 位8-15，保留位										
             }bits;
          } flag;
     uint8_t tail;

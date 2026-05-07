@@ -222,9 +222,19 @@ void gimbal_mode_rc_idle()
 
 void gimbal_mode_rc_normal()
 {	
-	GIMBAL.ratio_yaw = (zero_180((USART_Rx_data.small_yaw_pos/3.14f*180.0f)-(FOLD_SMALL_YAW_ANGLE/3.14f*180.0f)))/(YAW_LIMIT_ANGLE/3.14f*180.0f/4.0f);
-	if(big_yaw.ERR==1)//&&GIMBAL.big_yaw_control_flag
-		GIMBAL.big_yaw_target=INS.Yaw-GIMBAL.ratio_yaw*GIMBAL.ratio_yaw*GIMBAL.ratio_yaw*0.8f;
+	float temp_pos=USART_Rx_data.small_yaw_pos-FOLD_SMALL_YAW_ANGLE;
+	if(temp_pos>3.14f)
+		temp_pos-=6.28f;
+	if(temp_pos<-3.14f)
+		temp_pos+=6.28f;
+	
+	GIMBAL.ratio_yaw = (zero_180((USART_Rx_data.small_yaw_pos/3.14f*180.0f)-(FOLD_SMALL_YAW_ANGLE/3.14f*180.0f)))/(YAW_LIMIT_ANGLE/3.14f*180.0f/4.0f)*2.1f;
+//	if(big_yaw.ERR==1)//&&GIMBAL.big_yaw_control_flag
+//		GIMBAL.big_yaw_target=INS.Yaw-GIMBAL.ratio_yaw*GIMBAL.ratio_yaw*GIMBAL.ratio_yaw*0.8f;
+	
+	if(fabs(temp_pos)<0.175f)
+		GIMBAL.ratio_yaw =0;
+	GIMBAL.big_yaw_target=INS.Yaw-GIMBAL.ratio_yaw*1.5f;
 	
 	GIMBAL.big_yaw_target=zero_180(GIMBAL.big_yaw_target);
 	
@@ -232,14 +242,27 @@ void gimbal_mode_rc_normal()
 
 void gimbal_mode_rc_vision()
 {
-
+	float temp_pos=USART_Rx_data.small_yaw_pos-FOLD_SMALL_YAW_ANGLE;
+	if(temp_pos>3.14f)
+		temp_pos-=6.28f;
+	if(temp_pos<-3.14f)
+		temp_pos+=6.28f;
 	//´óyaw¿ØÖÆÂß¼­
 	
-	GIMBAL.ratio_yaw = (zero_180((USART_Rx_data.small_yaw_pos/3.14f*180.0f)-(FOLD_SMALL_YAW_ANGLE/3.14f*180.0f)))/(YAW_LIMIT_ANGLE/3.14f*180.0f/4.0f);
-	if(GIMBAL.big_yaw_control_flag==1)
-		GIMBAL.big_yaw_target=INS.Yaw-GIMBAL.ratio_yaw*GIMBAL.ratio_yaw*GIMBAL.ratio_yaw*0.5f;
-	else 
-		GIMBAL.big_yaw_target=INS.Yaw-GIMBAL.ratio_yaw*GIMBAL.ratio_yaw*GIMBAL.ratio_yaw*0.1f;
+	GIMBAL.ratio_yaw = (zero_180((USART_Rx_data.small_yaw_pos/3.14f*180.0f)-(FOLD_SMALL_YAW_ANGLE/3.14f*180.0f)))/(YAW_LIMIT_ANGLE/3.14f*180.0f/4.0f)*2.0f;
+//	if(GIMBAL.big_yaw_control_flag==1)
+//		GIMBAL.big_yaw_target=INS.Yaw-GIMBAL.ratio_yaw*GIMBAL.ratio_yaw*GIMBAL.ratio_yaw*0.5f;
+//	else 
+//		GIMBAL.big_yaw_target=INS.Yaw-GIMBAL.ratio_yaw*GIMBAL.ratio_yaw*GIMBAL.ratio_yaw*0.1f;
+	
+	if(fabs(temp_pos)<0.17f)
+		GIMBAL.ratio_yaw =0;
+	else if(fabs(temp_pos)<0.17f)
+		GIMBAL.ratio_yaw =GIMBAL.ratio_yaw/2.0f;
+	
+	GIMBAL.big_yaw_target=INS.Yaw-GIMBAL.ratio_yaw*3.0f;
+	
+	
 //	if(USART_Rx_data.mode.bits.chassis_mode==CHASSIS_TOP)
 //	{
 //		GIMBAL.ratio_yaw = zero_180((USART_Rx_data.small_yaw_pos/3.14f*180.0f)-(FOLD_SMALL_YAW_ANGLE/3.14f*180.0f));
@@ -302,13 +325,23 @@ int a111=0;
 
 void gimbal_mode_key_normal()
 {
-	
+	float temp_pos=USART_Rx_data.small_yaw_pos-FOLD_SMALL_YAW_ANGLE;
+	if(temp_pos>3.14f)
+		temp_pos-=6.28f;
+	if(temp_pos<-3.14f)
+		temp_pos+=6.28f;
 //	GIMBAL.ratio_yaw = (zero_180((USART_Rx_data.small_yaw_pos/3.14f*180.0f)-(FOLD_SMALL_YAW_ANGLE/3.14f*180.0f)))/(YAW_LIMIT_ANGLE/3.14f*180.0f/2.5f);
 //	GIMBAL.big_yaw_target=INS.Yaw-GIMBAL.ratio_yaw*GIMBAL.ratio_yaw*GIMBAL.ratio_yaw*1.0f;
 	
-	GIMBAL.ratio_yaw = (zero_180((USART_Rx_data.small_yaw_pos/3.14f*180.0f)-(FOLD_SMALL_YAW_ANGLE/3.14f*180.0f)))/(YAW_LIMIT_ANGLE/3.14f*180.0f/5.0f);
-	if(big_yaw.ERR==1)
-		GIMBAL.big_yaw_target=INS.Yaw-GIMBAL.ratio_yaw*GIMBAL.ratio_yaw*GIMBAL.ratio_yaw*0.8f;
+	GIMBAL.ratio_yaw = (zero_180((USART_Rx_data.small_yaw_pos/3.14f*180.0f)-(FOLD_SMALL_YAW_ANGLE/3.14f*180.0f)))/(YAW_LIMIT_ANGLE/3.14f*180.0f/4.0f)*1.5f;
+	
+	if(fabs(temp_pos)<0.175f)
+		GIMBAL.ratio_yaw =0;
+	GIMBAL.big_yaw_target=INS.Yaw-GIMBAL.ratio_yaw*3.0f;
+		
+//	if(big_yaw.ERR==1)
+//		GIMBAL.big_yaw_target=INS.Yaw-GIMBAL.ratio_yaw*GIMBAL.ratio_yaw*GIMBAL.ratio_yaw*0.8f;
+	
 	
 //	if(USART_Rx_data.mode.bits.chassis_mode==CHASSIS_TOP)
 //	{
@@ -333,9 +366,21 @@ void gimbal_mode_key_normal()
 
 void gimbal_mode_key_vision()
 {
-	GIMBAL.ratio_yaw = (zero_180((USART_Rx_data.small_yaw_pos/3.14f*180.0f)-(FOLD_SMALL_YAW_ANGLE/3.14f*180.0f)))/(YAW_LIMIT_ANGLE/3.14f*180.0f/3.0f);
+	float temp_pos=USART_Rx_data.small_yaw_pos-FOLD_SMALL_YAW_ANGLE;
+	if(temp_pos>3.14f)
+		temp_pos-=6.28f;
+	if(temp_pos<-3.14f)
+		temp_pos+=6.28f;
+	
+	GIMBAL.ratio_yaw = (zero_180((USART_Rx_data.small_yaw_pos/3.14f*180.0f)-(FOLD_SMALL_YAW_ANGLE/3.14f*180.0f)))/(YAW_LIMIT_ANGLE/3.14f*180.0f/3.0f)*2.0f;
 	//if(big_yaw.ERR==1&&GIMBAL.big_yaw_vision_control_flag==1)
-		GIMBAL.big_yaw_target=INS.Yaw-GIMBAL.ratio_yaw*GIMBAL.ratio_yaw*GIMBAL.ratio_yaw*0.5f;
+		//GIMBAL.big_yaw_target=INS.Yaw-GIMBAL.ratio_yaw*GIMBAL.ratio_yaw*GIMBAL.ratio_yaw*0.5f;
+	if(fabs(temp_pos)<0.17f)
+		GIMBAL.ratio_yaw =0;
+	if(fabs(temp_pos)<0.53f)
+		GIMBAL.ratio_yaw =GIMBAL.ratio_yaw/2.0f;
+	GIMBAL.big_yaw_target=INS.Yaw-GIMBAL.ratio_yaw*2.0f;
+	
 //	if(USART_Rx_data.mode.bits.chassis_mode==CHASSIS_TOP)
 //	{
 //		GIMBAL.ratio_yaw = zero_180((USART_Rx_data.small_yaw_pos/3.14f*180.0f)-(FOLD_SMALL_YAW_ANGLE/3.14f*180.0f));
@@ -535,3 +580,4 @@ void big_yaw_cooperate()
 		
 		GIMBAL.big_yaw_output = PID_calc(&pid_big_yaw_speed, INS.Gyro[2], target_w);	
 }
+

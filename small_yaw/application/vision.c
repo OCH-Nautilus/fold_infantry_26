@@ -15,7 +15,7 @@ uint32_t vision_time = 0;
 uint16_t TX_OK_FLAG=0;
 
 //uint8_t vision_buff[55]={0};
-uint8_t vision_buff[46]={0};
+uint8_t vision_buff[47]={0};
 GimbalToVision_t GimbalToVision;
 VisionToGimbal_t VisionToGimbal;
 
@@ -32,7 +32,7 @@ void vision_task(void const * argument)
   {
 		//vision_tx();//同济
 		send_vision();//武科
-    vTaskDelay(2);
+    vTaskDelay(1);
   }
   /* USER CODE END vision_start */
 }
@@ -199,8 +199,21 @@ void tx_handle(SendRobotCmdData *data)
 	data->bullet_speed=USART_Rx_data.initial_speed;//USART_Rx_data.initial_speed
 
 	data->detect_color=USART_Rx_data.vision_color;
-	
-
+	switch(mode.vision_switch_state)
+		{
+			case VISION_ARMOR:
+				data->mode=0;
+			break;
+			case VISION_SMALL_BUFF:
+				data->mode=1;
+			break;
+			case VISION_BIG_BUFF:
+				data->mode=2;
+			break;
+			default :
+				data->mode=0;
+			break;
+		}
 }
 
 //void send_vision()
@@ -244,7 +257,7 @@ void send_vision()
 	memcpy(vision_buff+37    ,(const void*)&Vision_Tx.v_z,4);
 	memcpy(vision_buff+41    ,(const void*)&Vision_Tx.bullet_speed,4);
 	memcpy(vision_buff+45    ,(const void*)&Vision_Tx.detect_color,1);
-	
+	memcpy(vision_buff+46    ,(const void*)&Vision_Tx.mode,1);
 	CDC_Transmit_FS(vision_buff,sizeof(vision_buff));//usb发送
 }
 
@@ -369,7 +382,7 @@ void receive_vision(uint8_t *buff)
 		Vision_Rx.a_pitch=pitch_acc.d;
 		Vision_Rx.appear=buff[5];
 		Vision_Rx.shoot_rate=buff[6];
-		Vision_Rx.id=buff[47];
+		Vision_Rx.target_id=buff[47];
 		Vision_Rx.detect_color=buff[48];
 		
 		if(Vision_Rx.appear)
@@ -414,7 +427,7 @@ bool IF_DISCERN(void)
 //是否开火
 bool IF_FIRE(void)
 {
-	if(fabs(INS.Yaw-Vision_Rx.yaw)<0.5f&&fabs(INS.Pitch+Vision_Rx.pitch)<0.5f)//(Vision_Rx.enable_yaw_diff/0.3f)Vision_Rx.enable_pitch_diff
+	if(fabs(INS.Yaw-Vision_Rx.yaw)<0.5f&&fabs(INS.Pitch+Vision_Rx.pitch)<0.2f)//(Vision_Rx.enable_yaw_diff/0.3f)Vision_Rx.enable_pitch_diff
 		return 1;
 	else
 		return 0;

@@ -258,67 +258,47 @@
         <Ww>
           <count>20</count>
           <WinNumber>1</WinNumber>
-          <ItemText>stuck_state,0x0A</ItemText>
+          <ItemText>SHOOT</ItemText>
         </Ww>
         <Ww>
           <count>21</count>
           <WinNumber>1</WinNumber>
-          <ItemText>SHOOT</ItemText>
+          <ItemText>Vision_Rx,0x0A</ItemText>
         </Ww>
         <Ww>
           <count>22</count>
           <WinNumber>1</WinNumber>
-          <ItemText>Vision_Rx,0x0A</ItemText>
+          <ItemText>Vision_Tx,0x0A</ItemText>
         </Ww>
         <Ww>
           <count>23</count>
           <WinNumber>1</WinNumber>
-          <ItemText>Vision_Tx,0x0A</ItemText>
+          <ItemText>rc_ctrl,0x0A</ItemText>
         </Ww>
         <Ww>
           <count>24</count>
           <WinNumber>1</WinNumber>
-          <ItemText>pid_trigger_angle_signle,0x0A</ItemText>
+          <ItemText>GIMBAL.output_pitch</ItemText>
         </Ww>
         <Ww>
           <count>25</count>
           <WinNumber>1</WinNumber>
-          <ItemText>uii1,0x0A</ItemText>
+          <ItemText>communication_state,0x0A</ItemText>
         </Ww>
         <Ww>
           <count>26</count>
           <WinNumber>1</WinNumber>
-          <ItemText>rc_ctrl,0x0A</ItemText>
+          <ItemText>pid_angle_trigger_single,0x0A</ItemText>
         </Ww>
         <Ww>
           <count>27</count>
           <WinNumber>1</WinNumber>
-          <ItemText>GIMBAL.output_pitch</ItemText>
+          <ItemText>\\gimbal\../Bsp/CAN_receive.c\frictiongear_r.temperate</ItemText>
         </Ww>
         <Ww>
           <count>28</count>
           <WinNumber>1</WinNumber>
-          <ItemText>time,0x0A</ItemText>
-        </Ww>
-        <Ww>
-          <count>29</count>
-          <WinNumber>1</WinNumber>
-          <ItemText>communication_state,0x0A</ItemText>
-        </Ww>
-        <Ww>
-          <count>30</count>
-          <WinNumber>1</WinNumber>
-          <ItemText>\\gimbal\../application/trigger_task.c\pid_trigger_angle_signle.max_iout</ItemText>
-        </Ww>
-        <Ww>
-          <count>31</count>
-          <WinNumber>1</WinNumber>
-          <ItemText>stuck_state,0x0A</ItemText>
-        </Ww>
-        <Ww>
-          <count>32</count>
-          <WinNumber>1</WinNumber>
-          <ItemText>pid_angle_trigger_single,0x0A</ItemText>
+          <ItemText>\\gimbal\../application/vision.c\Vision_Rx</ItemText>
         </Ww>
       </WatchWindow1>
       <WatchWindow2>

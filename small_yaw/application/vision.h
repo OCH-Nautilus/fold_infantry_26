@@ -93,6 +93,7 @@ typedef struct  {
 
     float bullet_speed;
     uint8_t detect_color; // 0 red 1 blue
+		uint8_t mode;//0装甲板 1小符 2大符
 } __attribute__((packed)) SendRobotCmdData ;//发送给视觉的
 
 
@@ -136,7 +137,7 @@ typedef struct  {
     float v_pitch;
     float a_yaw;
     float a_pitch;
-	uint8_t id;
+		uint8_t target_id;
     uint8_t detect_color;
 } __attribute__((packed)) ReceiveAimINFO;//视觉发送过来的
 

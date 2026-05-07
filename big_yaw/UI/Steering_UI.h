@@ -256,6 +256,7 @@ extern String_Data_t state_2;
 extern String_Data_t state_3;
 extern String_Data_t state_4;
 extern String_Data_t state_5;
+extern String_Data_t state_6;
 
 extern Graph_Data_t chassis_1;
 extern Graph_Data_t chassis_2;

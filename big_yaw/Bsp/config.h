@@ -10,7 +10,7 @@
  */
 
 #define GIMBAL_YAW_SENT
-#define CHASSIS_SENT
+//#define CHASSIS_SENT
 //#define BAT 
 #define CAP
 /*-------------------------控制模式--------------------------------*/
@@ -52,7 +52,7 @@
 /*--------------------------云台参数----------------------------*/
 
 
-#define FOLD_SMALL_YAW_ANGLE 1.43f//折叠模式下小yaw的目标角度
+#define FOLD_SMALL_YAW_ANGLE -0.231//折叠模式下小yaw的目标角度
 #define YAW_LIMIT_ANGLE 0.785f //大小yaw限位
 #define BIG_YAW_VISION_CONTROL_ANGLE 0.53f //大yaw视觉控制角度阈值
 
@@ -171,8 +171,8 @@
 #define VISION_PITCH_OUTMAX_MECHANIASM 15.0f
 /*---------------------底盘参数--------------------------*/
 
-#define FRONT_SET_1 -173.4f//
-#define FRONT_SET_2  6.6f//
+#define FRONT_SET_1 -21.0f//
+#define FRONT_SET_2 159.0f//
 #define CHASSIS_MAX_CURRENT 16300
 #define FOLLOW_MAX_CURRENT 4000
 #define FL 3//左前

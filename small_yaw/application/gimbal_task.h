@@ -27,6 +27,7 @@ typedef struct
 	uint16_t angle_limit_flag;//限位标志位
 	uint16_t target_renew_flag;
 	uint16_t big_pitch_allow_flag;
+	uint16_t small_pitch_fold_over;
 	float big_pitch_target;//大pitch目标角
 	float big_pitch_output;//大pitch目标输出电流
 	float kalman_pitch_target;

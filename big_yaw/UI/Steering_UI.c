@@ -96,6 +96,8 @@ void UI_Task(void)
 	osDelay (35);
 	UI_SendChars(&state_5);
 	osDelay (35);
+	UI_SendChars(&state_6);
+	osDelay (35);
 //	UI_SendGraph( 5,SC_Outline_Arc_1,SC_Outline_Arc_2,SC_Outline_Line_1,SC_Outline_Line_2,SC_Vol_Arc);
 //	osDelay (40);	
 //	
@@ -152,6 +154,8 @@ void UI_Task(void)
 	osDelay (35);		
 	UI_SendChars(&state_5);
 	osDelay (35);		
+	UI_SendChars(&state_6);
+	osDelay (35);	
 	UI_SendGraph( 7,chassis_1,chassis_2,chassis_3,chassis_4,chassis_5,chassis_6,bullet_1);
 	osDelay (40);	
 	UI_SendGraph( 7,shoot_1,shoot_2,shoot_3,shoot_4,shoot_5,Pitch_Angle_1,SC_Vol_Arc);
@@ -219,11 +223,14 @@ char *G_state="G";
 char *S_state="S";
 char *K_state="K";
 char *Z_state="Z";
+char *V_state="V";
+
 String_Data_t state_1;
 String_Data_t state_2;
 String_Data_t state_3;
 String_Data_t state_4;
 String_Data_t state_5;
+String_Data_t state_6;
 
 //×´Ì¬UI£¬Í¼²ã1
 void UI_state_add(void)
@@ -233,12 +240,14 @@ void UI_state_add(void)
 	char *S_state="S";
 	char *K_state="K";
 	char *Z_state="Z";
+	char *V_state="V";
 
-	Char_Draw( &state_1, "101", 1, 1, 8, 5, 35, 1, 150, 607, C_state );
-	Char_Draw( &state_2, "102", 1, 1, 8, 5, 35, 1, 210, 607, G_state );
-	Char_Draw( &state_3, "103", 1, 1, 8, 5, 35, 1, 270, 607, S_state );
-	Char_Draw( &state_4, "104", 1, 1, 8, 5, 35, 1, 330, 607, K_state );
-	Char_Draw( &state_5, "105", 1, 1, 8, 5, 35, 1, 390, 607, Z_state );
+	Char_Draw( &state_1, "101", 1, 1, 8, 5, 35, 1, 90, 607, C_state );
+	Char_Draw( &state_2, "102", 1, 1, 8, 5, 35, 1, 150, 607, G_state );
+	Char_Draw( &state_3, "103", 1, 1, 8, 5, 35, 1, 210, 607, S_state );
+	Char_Draw( &state_4, "104", 1, 1, 8, 5, 35, 1, 270, 607, K_state );
+	Char_Draw( &state_5, "105", 1, 1, 8, 5, 35, 1, 330, 607, Z_state );
+	Char_Draw( &state_6, "106", 1, 1, 8, 5, 35, 1, 390, 607, V_state );
 //	UI_SendChars(&state_1);
 //	osDelay (1);
 //	UI_SendChars(&state_2);
@@ -253,31 +262,38 @@ void UI_state_update(void)
 {
 
 	if(Report_IF_Chassis_work() == false)
-		Char_Draw( &state_1, "101", 2, 1, 8, 5, 35, 1, 150, 607, C_state );
+		Char_Draw( &state_1, "101", 2, 1, 8, 5, 35, 1, 90, 607, C_state );
 	else
-		Char_Draw( &state_1, "101", 2, 1, 3, 5, 35, 1, 150, 607, C_state );
+		Char_Draw( &state_1, "101", 2, 1, 3, 5, 35, 1, 90, 607, C_state );
 	
 	if(Report_IF_Gimbal_work() == false)
-		Char_Draw( &state_2, "102", 2, 1, 8, 5, 35, 1, 210, 607, G_state );
+		Char_Draw( &state_2, "102", 2, 1, 8, 5, 35, 1, 150, 607, G_state );
 	else
-		Char_Draw( &state_2, "102", 2, 1, 3, 5, 35, 1, 210, 607, G_state );
+		Char_Draw( &state_2, "102", 2, 1, 3, 5, 35, 1, 150, 607, G_state );
 	
 	if(Report_IF_ArmorBooster_work() == false)
-		Char_Draw( &state_3, "103", 2, 1, 8, 5, 35, 1, 270, 607, S_state );
+		Char_Draw( &state_3, "103", 2, 1, 8, 5, 35, 1, 210, 607, S_state );
 	else
-		Char_Draw( &state_3, "103", 2, 1, 3, 5, 35, 1, 270, 607, S_state );
+		Char_Draw( &state_3, "103", 2, 1, 3, 5, 35, 1, 210, 607, S_state );
 	
 	if(USART_Rx_data.mode.bits.controls_mode==CONTROL_RC_CTRL)
-		Char_Draw( &state_4, "104", 2, 1, 8, 5, 35, 1, 330, 607, K_state );
+		Char_Draw( &state_4, "104", 2, 1, 8, 5, 35, 1, 270, 607, K_state );
 	else
-		Char_Draw( &state_4, "104", 2, 1, 3, 5, 35, 1, 330, 607, K_state );
+		Char_Draw( &state_4, "104", 2, 1, 3, 5, 35, 1, 270, 607, K_state );
 	
-	if(USART_Rx_data.flag.bits.down_over_flag&&USART_Rx_data.mode.bits.gimbal_mode==GIMBAL_FOLD)
-		Char_Draw( &state_5, "105", 2, 1, 3, 5, 35, 1, 390, 607, Z_state );
-	else if(USART_Rx_data.flag.bits.down_over_flag==0&&USART_Rx_data.mode.bits.gimbal_mode==GIMBAL_FOLD)
-		Char_Draw( &state_5, "105", 2, 1, 5, 5, 35, 1, 390, 607, Z_state );
+	if(USART_Rx_data.flag.bits.down_over_flag&&USART_Rx_data.flag.bits.small_pitch_fold_over==1&&USART_Rx_data.mode.bits.gimbal_mode==GIMBAL_FOLD)
+		Char_Draw( &state_5, "105", 2, 1, 3, 5, 35, 1, 330, 607, Z_state );
+	else if(USART_Rx_data.flag.bits.down_over_flag==0&&USART_Rx_data.flag.bits.small_pitch_fold_over==0&&USART_Rx_data.mode.bits.gimbal_mode==GIMBAL_FOLD)
+		Char_Draw( &state_5, "105", 2, 1, 5, 5, 35, 1, 330, 607, Z_state );
 	else
-		Char_Draw( &state_5, "105", 2, 1, 8, 5, 35, 1, 390, 607, Z_state );
+		Char_Draw( &state_5, "105", 2, 1, 8, 5, 35, 1, 330, 607, Z_state );
+	
+	if(USART_Rx_data.mode.bits.vision_mode==VISION_ARMOR)
+		Char_Draw( &state_6, "106", 2, 1, 3, 5, 35, 1, 390, 607, V_state );
+	else if(USART_Rx_data.mode.bits.vision_mode==VISION_SMALL_BUFF)
+		Char_Draw( &state_6, "106", 2, 1, 1, 5, 35, 1, 390, 607, V_state );
+	else if(USART_Rx_data.mode.bits.vision_mode==VISION_BIG_BUFF)
+		Char_Draw( &state_6, "106", 2, 1, 2, 5, 35, 1, 390, 607, V_state );
 }
 //µ¯µÀ
 Graph_Data_t trajectory_3m_1;

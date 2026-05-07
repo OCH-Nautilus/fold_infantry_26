@@ -49,7 +49,7 @@ void StartVOFATask(void const * argument)
 		//Vofa_Send_Data8(small_yaw._torq,VisionToGimbal.yaw_acc.d,VisionToGimbal.yaw_vel.d,0,0,0,0,0);
 		//Vofa_Send_Data8(TRIGGER.if_back_flag,TRIGGER.back_over_flag,TRIGGER.err_cnt,TRIGGER.once_target_ecd,0,0,0,0);
 		//Vofa_Send_Data8(Vision_Rx.yaw,INS.Yaw,Vision_Rx.v_yaw,Vision_Rx.enable_yaw_diff,Vision_Rx.appear,IF_FIRE(),IF_DISCERN(),mode.trigger_state);
-//Vofa_Send_Data8(Vision_Rx.yaw,INS.Yaw,-Vision_Rx.pitch,INS.Pitch,mode.trigger_state,USART_Rx_data.buffer_energy,USART_Rx_data.cap_v,IF_FIRE());
+Vofa_Send_Data8(Vision_Rx.yaw,INS.Yaw,-Vision_Rx.pitch,INS.Pitch,Vision_Tx.mode,Vision_Rx.v_pitch,IF_DISCERN(),IF_FIRE());
 		//Vofa_Send_Data8(mode.gimbal_state,mode.vision_switch_state,mode.trigger_state,0,0,0,0,0);
 		//Vofa_Send_Data8(USART_Rx_data.chassis_speed_rpm,USART_Rx_data.real_power,USART_Rx_data.buffer_energy,USART_Rx_data.cap_v,mode.chassis_speed_state,0,0,0);
 		//Vofa_Send_Data8(USART_Rx_data.shooter_barrel_heat_limit,USART_Rx_data.shooter_barrel_cooling_value,USART_Rx_data.shooter_17mm_1_barrel_heat,USART_Rx_data.chassis_speed_rpm,0,0,0,0);
@@ -57,7 +57,8 @@ void StartVOFATask(void const * argument)
 		//Vofa_Send_Data8(USART_Rx_data.initial_speed,frictiongear_l.speed_rpm,frictiongear_r.speed_rpm,SHOOT.shoot_target_speed,0,0,0,0);
 		//Vofa_Send_Data8(pid_pitch_angle.set,pid_pitch_angle.ref,pid_pitch_angle.out,pid_pitch_speed.ref,pid_pitch_speed.out,INS.Pitch,small_pitch._torq,0);
 		//Vofa_Send_Data8(GIMBAL.yaw_target,INS.Yaw,USART_Rx_data.big_yaw_target,USART_Rx_data.ins_big_yaw,USART_Rx_data.real_power,small_yaw._pos,0,0);
-		Vofa_Send_Data8(USART_Rx_data.initial_speed,USART_Rx_data.real_power,USART_Rx_data.cap_v,0,0,0,0,0);
+		//Vofa_Send_Data8(SHOOT.output[1],SHOOT.output[0],frictiongear_r.given_current,frictiongear_l.given_current,frictiongear_r.set_current,SHOOT.shoot_target_speed,frictiongear_r.speed_rpm,frictiongear_l.speed_rpm);
+		//Vofa_Send_Data8(USART_Rx_data.cap_v,USART_Rx_data.buffer_energy,0,0,0,0,0,0);
 		vTaskDelay(10);
   }
 }

@@ -3,6 +3,7 @@
 #include "INS_task.h"
 #include "referee.h"
 #include "chassis_power.h"
+#include "bsp_transmit.h"
 pid_cap_t pid_buff =
 {  
    .mode = 0,
@@ -68,7 +69,7 @@ void Send_SupPower(CAN_HandleTypeDef *hcan)
     Power_Buffer_100 = Power_Buffer * 100; 
     
     
-    sendbuf[0] = 0;
+    sendbuf[0] = USART_Rx_data.flag.bits.super_cap_mode;
       sendbuf[1] = 0;
       sendbuf[2] = Power_Buffer_100>>8;
       sendbuf[3] = Power_Buffer_100;

@@ -100,6 +100,7 @@ void chassis_ctrl_current()
  */
 void Error_Chassis()
 {
+	chassis_power_control_xj();
 	set_motor_current(&hcan1, 0x200, 0, 0, 0, 0);
 }
 

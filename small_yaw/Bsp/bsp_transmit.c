@@ -126,6 +126,8 @@ void USART_Data_Handle(USART_TX_data_t *data)
 		data->flag.bits.rotate_direction=Rotate_direction;
 		data->flag.bits.top_mode=top_mode;
 		data->flag.bits.detect_flag=toe_offline[0].communication_state;
+		data->flag.bits.small_pitch_fold_over=GIMBAL.small_pitch_fold_over;
+		data->flag.bits.super_cap_mode=mode.super_cap_state&0x01;
     // ÉèÖÃÖ¡Î²
     data->tail = USART_TX_END;
 }

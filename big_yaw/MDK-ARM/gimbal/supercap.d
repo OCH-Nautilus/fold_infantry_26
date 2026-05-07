@@ -70,3 +70,7 @@ gimbal\supercap.o: ../referee/protocol.h
 gimbal\supercap.o: ../referee/struct_typedef.h
 gimbal\supercap.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdbool.h
 gimbal\supercap.o: ..\SuperCAP\chassis_power.h
+gimbal\supercap.o: ../Bsp/bsp_transmit.h
+gimbal\supercap.o: ../Bsp/struct_typedef.h
+gimbal\supercap.o: ../Inc/usart.h
+gimbal\supercap.o: C:\Keil_v5\ARM\ARMCC\Bin\..\include\stdio.h

@@ -345,6 +345,16 @@
           <WinNumber>1</WinNumber>
           <ItemText>GIMBAL.big_yaw_output</ItemText>
         </Ww>
+        <Ww>
+          <count>38</count>
+          <WinNumber>1</WinNumber>
+          <ItemText>powerlimit,0x0A</ItemText>
+        </Ww>
+        <Ww>
+          <count>39</count>
+          <WinNumber>1</WinNumber>
+          <ItemText>\\gimbal\../Bsp/CAN_receive.c\SuperCAP.cap_wrong_code</ItemText>
+        </Ww>
       </WatchWindow1>
       <WatchWindow2>
         <Ww>
@@ -1388,7 +1398,7 @@
 
   <Group>
     <GroupName>referss</GroupName>
-    <tvExp>0</tvExp>
+    <tvExp>1</tvExp>
     <tvExpOptDlg>0</tvExpOptDlg>
     <cbSel>0</cbSel>
     <RteFlg>0</RteFlg>

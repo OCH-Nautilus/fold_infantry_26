@@ -34,7 +34,7 @@ Power_fit_factor_t Power_fit_factor=
 //功率控制参数定义
 Power_Limit_type powerlimit={
 	.set_superpower=20.0f,//充电功率
-	.No_limited_Power=140,	//没有限制时跑的功率（起步，加速度）300
+	.No_limited_Power=300,	//没有限制时跑的功率（起步，加速度）300
 	.Min_capVol = 10.0,		//V  被动电容保留能量用来飞坡
 	.Add_HalfCAP_Power = 20,			//W 被动电容多跑的功率
 	.Min_remainEnergy=25,	        //最低缓存能量

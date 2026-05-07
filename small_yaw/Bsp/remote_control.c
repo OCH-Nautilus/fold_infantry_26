@@ -288,6 +288,10 @@ static void sbus_to_rc(volatile const uint8_t *sbus_buf, RC_ctrl_t *rc_ctrl)
     rc_ctrl->keyboard.flag_F = !rc_ctrl->keyboard.flag_F;
     rc_ctrl->keyboard.last_F = rc_ctrl->keyboard.key_F;
 		
+		if (rc_ctrl->keyboard.key_B == 1 && rc_ctrl->keyboard.last_B == 0)
+    rc_ctrl->keyboard.flag_B = !rc_ctrl->keyboard.flag_B;
+    rc_ctrl->keyboard.last_B = rc_ctrl->keyboard.key_B;
+		
 		WHEEL_STATE_Ctrl();//拨轮状态辨识
 		KEY_STATE_Ctrl();//鼠标左键状态辨识
 }
@@ -389,7 +393,7 @@ void KEY_STATE_Ctrl(void)
         // 松开瞬间判断短按
         if (KEY_LAST == 1 && KEY_LEFT_TIME < 10)
         {
-            key_short_cnt = 3;   // ??保持3帧（你可以改成5更稳）
+            key_short_cnt = 5;   // ??保持3帧（你可以改成5更稳）
         }
 
         KEY_LEFT_TIME = 0;

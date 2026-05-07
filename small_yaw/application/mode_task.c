@@ -185,7 +185,7 @@ void chassis_rc_ctrl()
 			break;
 		case 3: // 跟随
 			if(CHASSIS_LIMIT())
-				mode.chassis_state = CHASSIS_FOLLOW;
+				mode.chassis_state = CHASSIS_TOP;
 			else
 				mode.chassis_state = CHASSIS_IDLE; // 无力
 			break;
@@ -267,9 +267,9 @@ void vision_rc_ctrl()
 	else
 	{
 		if (rc_ctrl.rc.s[0] == 3)
-			mode.vision_switch_state = VISION_ARMOR;//VISION_SMALL_BUFF
+			mode.vision_switch_state = VISION_SMALL_BUFF;//VISION_SMALL_BUFF
 		else if (rc_ctrl.rc.s[0] == 1)
-			mode.vision_switch_state = VISION_ARMOR;//VISION_BIG_BUFF
+			mode.vision_switch_state = VISION_SMALL_BUFF;//VISION_BIG_BUFF
 		else if (rc_ctrl.rc.s[0] == 2)
 			mode.vision_switch_state = VISION_ARMOR;
 	}
@@ -326,12 +326,12 @@ void tirgger_mode_task(void)
 //					 TRIGGER.cal_protect_start_time = HAL_GetTick();
 //					 mode.trigger_state = TRIGGER_CAL;
 //				 }
-				 else if(((mode.controls_state == RC_ctrl && rc_ctrl.rc.WHEEL_State == DOWN_LONG) || (mode.controls_state == KEY_ctrl && rc_ctrl.mouse.KEY_L_State == PUSH_LONG)) || (mode.gimbal_state==GIMBAL_VISION&&mode.vision_switch_state == VISION_ARMOR &&IF_FIRE()&&IF_DISCERN()))
+				 else if((((mode.controls_state == RC_ctrl && rc_ctrl.rc.WHEEL_State == DOWN_LONG) || (mode.controls_state == KEY_ctrl && rc_ctrl.mouse.KEY_L_State == PUSH_LONG)) || (mode.gimbal_state==GIMBAL_VISION&&mode.vision_switch_state == VISION_ARMOR &&IF_FIRE()&&IF_DISCERN()))&&TRIGGER.weak_flag==0)
 				 { 
 				   mode.trigger_state = TRIGGER_LONG;
 				 }
 				 else if(((((mode.controls_state == RC_ctrl && rc_ctrl.rc.WHEEL_State == DOWN_SHORT) || (mode.controls_state == KEY_ctrl && rc_ctrl.mouse.KEY_L_State == PUSH_SHORT)) && mode.vision_switch_state !=VISION_SMALL_BUFF && mode.vision_switch_state != VISION_BIG_BUFF) ||
-					       (((mode.controls_state == RC_ctrl && rc_ctrl.rc.WHEEL_State == DOWN_SHORT) || (mode.controls_state == KEY_ctrl && rc_ctrl.mouse.KEY_L_State == PUSH_SHORT)) && (mode.vision_switch_state ==VISION_SMALL_BUFF || mode.vision_switch_state == VISION_BIG_BUFF) && IF_FIRE()))  && TRIGGER.flag_if_single_over == 1 )
+					       (((mode.controls_state == RC_ctrl && rc_ctrl.rc.WHEEL_State == DOWN_SHORT) || (mode.controls_state == KEY_ctrl && rc_ctrl.mouse.KEY_L_State == PUSH_SHORT)) && (mode.vision_switch_state ==VISION_SMALL_BUFF || mode.vision_switch_state == VISION_BIG_BUFF) && IF_FIRE()))  && TRIGGER.flag_if_single_over == 1 &&TRIGGER.weak_flag==0)
 				 {
 				   mode.trigger_state = TRIGGER_SINGLE;
 				   TRIGGER.flag_if_single = 1;
@@ -353,7 +353,7 @@ void tirgger_mode_task(void)
 					 TRIGGER.flag_if_single_over = 1;
 				 	 TRIGGER.tire_retreat_current = 0;
 				 }
-			   else if( TRIGGER.flag_if_single_over == 0 )
+			   else if( TRIGGER.flag_if_single_over == 0 &&TRIGGER.weak_flag==0)
 					 mode.trigger_state = TRIGGER_SINGLE;
 				 else
 					 mode.trigger_state = TRIGGER_STATIC;
@@ -368,7 +368,7 @@ void tirgger_mode_task(void)
 					 TRIGGER.flag_if_back = 1;
 					 TRIGGER.flag_if_back_over = 0;
 				 }
-				 else if(((mode.controls_state == RC_ctrl && rc_ctrl.rc.WHEEL_State == DOWN_LONG) || (mode.controls_state == KEY_ctrl && rc_ctrl.mouse.KEY_L_State == PUSH_LONG)) || (mode.gimbal_state==GIMBAL_VISION&&mode.vision_switch_state == VISION_ARMOR &&IF_FIRE()))
+				 else if((((mode.controls_state == RC_ctrl && rc_ctrl.rc.WHEEL_State == DOWN_LONG) || (mode.controls_state == KEY_ctrl && rc_ctrl.mouse.KEY_L_State == PUSH_LONG)) || (mode.gimbal_state==GIMBAL_VISION&&mode.vision_switch_state == VISION_ARMOR &&IF_FIRE()))&&TRIGGER.weak_flag==0)
 					 mode.trigger_state = TRIGGER_LONG;
 				 else
 					 mode.trigger_state = TRIGGER_STATIC;
@@ -501,10 +501,10 @@ void gimbal_pc_ctrl()
 
 	
 
-	if (rc_ctrl.keyboard.key_B == 1)
-		GIMBAL.PT_flag = 1;
-	else
-		GIMBAL.PT_flag = 0;
+//	if (rc_ctrl.keyboard.key_B == 1)
+//		GIMBAL.PT_flag = 1;
+//	else
+//		GIMBAL.PT_flag = 0;
 
 
 	
@@ -558,8 +558,18 @@ void shoot_pc_ctrl()
 		 mode.shoot_state=SHOOT_IDLE;
 }
 
-
-
+/**
+ * @brief 超电模式切换
+ * @note
+ * @param
+ */
+void super_cap_mode()
+{
+	if(rc_ctrl.keyboard.flag_B)
+		mode.super_cap_state=WIRELESS_CHARGING;
+	else
+		mode.super_cap_state=NORMAL_CAP;
+}
 
 /**
  * @brief 云台模式切换数据重置

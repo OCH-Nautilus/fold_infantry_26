@@ -228,7 +228,7 @@ int next_heat_change(void)
     int heat_recover=0;
     int heat_consume=0;
     int heat_change=0;//剩余热量变化
-    next_Shoot_quantity=(int)(TRIGGER.limit_v/(V_TRIGGER_15)*0.25f+1);//TRIGGER.limit_v为连发转速，0.25f为反馈时差
+    next_Shoot_quantity=(int)(TRIGGER.limit_v/(V_TRIGGER_12)*0.25f+1);//TRIGGER.limit_v为连发转速，0.25f为反馈时差
 //    heat_recover=robot_status.shooter_barrel_cooling_value/10;
     heat_consume=next_Shoot_quantity*10;
     heat_change=heat_recover-heat_consume;
@@ -239,11 +239,16 @@ int next_heat_change(void)
 //枪管热量限制
 void trigger_heat(void)
 {
-// int heat_limit=robot_status.shooter_barrel_heat_limit;
-// int heat=power_heat_data.shooter_17mm_barrel_heat;
-//	
-//	if(heat_limit - heat + next_heat_change() < 20)
-//		mode.tirgger_state = TIRGGER_STATIC;
+ int heat_limit=USART_Rx_data.shooter_barrel_heat_limit;
+ int heat=USART_Rx_data.shooter_17mm_1_barrel_heat;
+	
+	if(heat_limit - heat + next_heat_change() < 20)
+	{
+		mode.trigger_state = TRIGGER_STATIC;
+		TRIGGER.weak_flag=1;
+	}
+	else 
+		TRIGGER.weak_flag=0;
 //			 
 //	 if(robot_status.shooter_barrel_cooling_value == 40 && heat_limit==50)
 //	 {
@@ -258,7 +263,7 @@ void trigger_heat(void)
 //		   
 //		 if(USART_Rx_data.rc_ctrl_key_f == 0&&mode.vision_switch_state == VISION_CLOSE)
 //		 {	
-	     TRIGGER.limit_v = V_TRIGGER_15;
+	     TRIGGER.limit_v = V_TRIGGER_12;
 //		 }
 //		 else if(USART_Rx_data.rc_ctrl_key_f == 1&&mode.vision_switch_state == VISION_CLOSE)
 //		 {

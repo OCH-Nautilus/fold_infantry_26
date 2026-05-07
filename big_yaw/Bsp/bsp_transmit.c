@@ -8,6 +8,7 @@
 #include "big_gimbal_task.h"
 #include "chassis_power.h"
 #include "SMC.h"
+#include "config.h"
 USART_Rx_data_t USART_Rx_data;
 USART_TX_data_t  USART_TX_data;
 
@@ -100,7 +101,7 @@ void USART_Data_Handle(USART_TX_data_t *data)
 		data->head = USART_TX_HAED;
 
 		data->chassis_diff_angle=CHASSIS.diff_angle;
-    data->initial_speed=qqq11;//shoot_data.initial_speed;
+    data->initial_speed=shoot_data.initial_speed;
 		data->ins_big_yaw=INS.Yaw;
 		data->big_yaw_target=GIMBAL.big_yaw_target;
 		data->shooter_17mm_1_barrel_heat=power_heat_data.shooter_17mm_barrel_heat;
@@ -111,9 +112,9 @@ void USART_Data_Handle(USART_TX_data_t *data)
 		data->buffer_energy=power_heat_data.buffer_energy;
 		data->cap_v=SuperCAP.cap_v;
 		data->Communication_count=HAL_GetTick();
-		data->chassis_given_current=FTSMC_big_yaw.u;
-		data->chassis_speed_rpm=GIMBAL.ratio_yaw;//powerlimit.set_power
-		data->speed_out=chassis_motor[2].given_current;;
+		data->chassis_given_current=chassis_motor[FL].given_current;
+		data->chassis_speed_rpm=chassis_motor[FL].set_current;//powerlimit.set_power
+		data->speed_out=CHASSIS.output[FL];
 		data->chassis_if_blackout=chassis_if_blackout();
 		data->vision_color=vision_color;
 		

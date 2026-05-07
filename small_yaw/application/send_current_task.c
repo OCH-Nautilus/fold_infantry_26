@@ -129,7 +129,7 @@ void shoot_ctrl_current()
 		if(toe_offline[0].communication_state == COMMUNICATION_NORMAL)
 			set_motor_current(&hcan2, 0x1ff,TRIGGER.pid_trigger_out, SHOOT.output[0], SHOOT.output[1], 0);//TRIGGER.output
 		else
-			set_motor_current(&hcan2, 0x1ff,0, SHOOT.output[0], SHOOT.output[1], 0);	
+			set_motor_current(&hcan2, 0x1ff,0, 0, 0, 0);	
 		
 }
 /**
@@ -172,7 +172,7 @@ void enable_disable_DM4310(void)
 //		damiao_exit(&hcan1, 0x04);
 //		vTaskDelay(1);
 //	}
-	if (mode.controls_state==RC_ctrl&&mode.gimbal_state != GIMBAL_IDLE&&(small_pitch.ERR==0||big_pitch.ERR==0))
+	if (mode.controls_state==RC_ctrl&&mode.gimbal_state != GIMBAL_IDLE&&(small_pitch.ERR==0||big_pitch.ERR==0||small_yaw.ERR==0))
 	{			
 			
 					damiao_init(&hcan2, 0x05);
@@ -182,7 +182,7 @@ void enable_disable_DM4310(void)
 					damiao_init(&hcan1, 0x04);
 					vTaskDelay(1);						
 	}
-	if(mode.controls_state==KEY_ctrl&&toe_offline[0].communication_state == COMMUNICATION_NORMAL&&(small_pitch.ERR==0||big_pitch.ERR==0))
+	if(mode.controls_state==KEY_ctrl&&toe_offline[0].communication_state == COMMUNICATION_NORMAL&&(small_pitch.ERR==0||big_pitch.ERR==0||small_yaw.ERR==0))
 	{
 					damiao_init(&hcan2, 0x05);
 					vTaskDelay(1);

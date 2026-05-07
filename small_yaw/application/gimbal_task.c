@@ -27,6 +27,10 @@ feedforward_control_t pitch_vision_speed_forward;
 //前哨站前馈
 feedforward_control_t yaw_vision_outpost_forward;
 feedforward_control_t yaw_vision_speed_outpost_forward;
+//小符前馈
+feedforward_control_t pitch_vision_small_buff_forward;
+feedforward_control_t yaw_vision_speed_small_buff_forward;
+
 // 系统辨识
 pid_type_def pid_yaw_angle_Recognition;
 pid_type_def pid_yaw_speed_Recognition;
@@ -125,6 +129,7 @@ void gimbal_init()
 	feedforward_control_init(&pitch_vision_speed_forward, VISION_PITCH_SPEED_ALPHA, VISION_PITCH_SPEED_BELTA, VISION_PITCH_SPEED_OUTMAX);
 	feedforward_control_init(&yaw_vision_outpost_forward, VISION_YAW_ALPHA_OUTPOST, VISION_YAW_BELTA_OUTPOST, VISION_YAW_OUTMAX_OUTPOST);
 	feedforward_control_init(&yaw_vision_speed_outpost_forward, VISION_YAW_SPEED_ALPHA_OUTPOST, VISION_YAW_SPEED_BELTA_OUTPOST, VISION_YAW_SPEED_OUTMAX_OUTPOST);
+	feedforward_control_init(&pitch_vision_small_buff_forward, VISION_PITCH_ALPHA_MECHANIASM, VISION_PITCH_BELTA_MECHANIASM, VISION_PITCH_OUTMAX_MECHANIASM);
 	// 系统辨识
 	PID_init(&pid_yaw_angle_Recognition, PID_YAW_ANGLE_RECO_MODE, PID_YAW_ANGLE_RECO_KP, PID_YAW_ANGLE_RECO_KI, PID_YAW_ANGLE_RECO_KD, PID_YAW_ANGLE_RECO_IMAX_OUT, PID_YAW_ANGLE_RECO_MAX_OUT);
 	PID_init(&pid_yaw_speed_Recognition, PID_YAW_SPEED_RECO_MODE, PID_YAW_SPEED_RECO_KP, PID_YAW_SPEED_RECO_KI, PID_YAW_SPEED_RECO_KD, PID_YAW_SPEED_RECO_IMAX_OUT, PID_YAW_SPEED_RECO_MAX_OUT);
@@ -250,7 +255,7 @@ void gimbal_pid_calc()
 		{
 		case VISION_ARMOR:
 		yaw_error = shortestAngleDiff(INS.Yaw, GIMBAL.yaw_target);
-		if(Vision_Rx.id!=6)
+		if(Vision_Rx.target_id!=6)
 		{
 			PID_calc(&pid_pitch_vision_armor_angle, INS.Pitch, GIMBAL.pitch_target);																					// KalmanFilter(&kalman_pitch_armor,GIMBAL.pitch_target)
 			GIMBAL.output_pitch = PID_calc(&pid_pitch_vision_armor_speed, INS.Gyro[1], pid_pitch_vision_armor_angle.out) +gravity_compensation(); //			
@@ -282,11 +287,11 @@ void gimbal_pid_calc()
 			break;
 		case VISION_SMALL_BUFF:
 			PID_calc(&pid_pitch_vision_buff_angle, INS.Pitch, GIMBAL.pitch_target);
-			GIMBAL.output_pitch = PID_calc(&pid_pitch_vision_buff_speed, INS.Gyro[1], pid_pitch_vision_buff_angle.out) +gravity_compensation();
+			GIMBAL.output_pitch = PID_calc(&pid_pitch_vision_buff_speed, INS.Gyro[1], pid_pitch_vision_buff_angle.out-feedforward_control_calc(&pitch_vision_small_buff_forward,Vision_Rx.v_pitch)) +gravity_compensation();
 
 			yaw_error = shortestAngleDiff(INS.Yaw, GIMBAL.yaw_target);
 			PID_calc(&pid_yaw_vision_buff_angle, 0, yaw_error);
-			GIMBAL.output_yaw = PID_calc(&pid_yaw_vision_buff_speed, INS.Gyro[2], pid_yaw_vision_buff_angle.out);
+			GIMBAL.output_yaw = PID_calc(&pid_yaw_vision_buff_speed, INS.Gyro[2], pid_yaw_vision_buff_angle.out+feedforward_control_calc(&yaw_vision_forward_mechanism,Vision_Rx.v_yaw));
 			break;
 		case VISION_CLOSE:
 			PID_calc(&pid_pitch_angle, INS.Pitch, GIMBAL.lowpass_pitch_target);
@@ -608,10 +613,10 @@ float pitch_protect(float data)
 	// pitch
 	if (data > 19.0f)
 		data = 19.0f;
-	else if (fabs(small_yaw._pos-FOLD_SMALL_YAW_ANGLE)<0.4f&&data < -37.0f)
-		data = -37.0f;
-	else if (fabs(small_yaw._pos-FOLD_SMALL_YAW_ANGLE)>=0.4f&&data < -19.0f)
-		data = -19.0f;
+	else if (data < -35.0f)//fabs(small_yaw._pos-FOLD_SMALL_YAW_ANGLE)<0.4f&&
+		data = -35.0f;
+//	else if (fabs(small_yaw._pos-FOLD_SMALL_YAW_ANGLE)>=0.4
+	
 
 	
 	return data;
@@ -771,6 +776,11 @@ void fold_state_judge()
 		GIMBAL.rise_over = 1;
 	else
 		GIMBAL.rise_over = 0;
+	
+	if(fabs(small_pitch.Angle-FOLD_SMALL_PITCH_ANGLE)<0.5f)
+		GIMBAL.small_pitch_fold_over=1;
+	else 
+		GIMBAL.small_pitch_fold_over=0;
 }
 
 /**

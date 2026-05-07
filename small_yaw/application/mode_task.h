@@ -62,6 +62,12 @@ typedef enum
 	SPEED_FLY =2,
 }chassis_speed_state_t;//底盘加速度限制
 
+typedef enum
+{
+	NORMAL_CAP=0,
+	WIRELESS_CHARGING=1,
+}super_cap_state_t;
+
 
 typedef struct 
 {
@@ -72,6 +78,7 @@ typedef struct
 	trigger_state_t          trigger_state;
 	chassis_state_t          chassis_state;
 	chassis_speed_state_t    chassis_speed_state;
+	super_cap_state_t        super_cap_state;  
 }mode_t;//模式总控
 
 void mode_init(void);
